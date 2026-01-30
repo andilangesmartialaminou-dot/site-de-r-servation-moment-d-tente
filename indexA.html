@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
+    <title>Voyage Historique - Découvrez les Trésors de l'Histoire</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== RÉINITIALISATION COMPLÈTE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            max-width: 100%;
+        }
+        
+        html {
+            overflow-x: hidden;
+            width: 100%;
+            position: relative;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            background-color: #f9f7f7;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100vw;
+            position: relative;
+        }
+        
+        /* ===== VARIABLES ===== */
+        :root {
+            --primary-color: #1a237e;
+            --secondary-color: #0d47a1;
+            --accent-color: #ff6f00;
+            --light-color: #f5f5f5;
+            --dark-color: #1a1a2e;
+            --success-color: #2e7d32;
+            --text-color: #333;
+        }
+        
+        /* ===== CONTAINER FIXE ===== */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* ===== HEADER ===== */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 22px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        
+        .logo i {
+            margin-right: 8px;
+            color: var(--accent-color);
+            font-size: 26px;
+        }
+        
+        .logo span {
+            color: var(--accent-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s;
+            white-space: nowrap;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: linear-gradient(rgba(26, 35, 126, 0.8), rgba(26, 26, 46, 0.9)), url('https://images.unsplash.com/photo-1513326738677-b964603b136d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 60px 0;
+            width: 100%;
+            margin: 0;
+        }
+        
+        .hero h1 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            padding: 0 10px;
+            word-wrap: break-word;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            max-width: 100%;
+            margin: 0 auto 25px;
+            padding: 0 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 111, 0, 0.3);
+            white-space: nowrap;
+        }
+        
+        .btn:hover {
+            background-color: #e65100;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(255, 111, 0, 0.4);
+        }
+        
+        /* ===== CARROUSEL HORIZONTAL ===== */
+        .section-title {
+            text-align: center;
+            margin: 40px 0 30px;
+            color: var(--primary-color);
+            font-size: 28px;
+            padding: 0 10px;
+        }
+        
+        .carrousel-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            margin: 30px 0;
+            padding: 10px 0;
+        }
+        
+        .carrousel-track {
+            display: flex;
+            transition: transform 0.5s ease;
+            gap: 20px;
+            padding: 0 15px;
+            width: max-content;
+        }
+        
+        .carrousel-slide {
+            flex: 0 0 calc(100vw - 60px);
+            max-width: 400px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .carrousel-slide:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+        
+        .lieu-img-container {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .lieu-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .carrousel-slide:hover .lieu-img {
+            transform: scale(1.05);
+        }
+        
+        .lieu-content {
+            padding: 20px;
+        }
+        
+        .lieu-period {
+            display: inline-block;
+            background: var(--light-color);
+            color: var(--primary-color);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .lieu-content h3 {
+            color: var(--primary-color);
+            font-size: 20px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 8px;
+        }
+        
+        .lieu-story {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .lieu-highlights {
+            background: #f0f7ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        
+        .lieu-highlights h4 {
+            color: var(--secondary-color);
+            margin-bottom: 8px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .lieu-highlights ul {
+            padding-left: 20px;
+            font-size: 13px;
+        }
+        
+        .lieu-highlights li {
+            margin-bottom: 5px;
+        }
+        
+        .carrousel-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .carrousel-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .carrousel-btn:hover {
+            background: var(--accent-color);
+            transform: scale(1.1);
+        }
+        
+        .carrousel-dots {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .carrousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .carrousel-dot.active {
+            background: var(--accent-color);
+            transform: scale(1.3);
+        }
+        
+        .carrousel-dot:hover {
+            background: var(--primary-color);
+        }
+        
+        .autoplay-control {
+            text-align: center;
+            margin: 15px 0 30px;
+        }
+        
+        .autoplay-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .autoplay-btn.active {
+            background: linear-gradient(135deg, var(--accent-color), #e65100);
+        }
+        
+        .autoplay-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        /* ===== STYLES PAIEMENT ===== */
+        .payment-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            padding: 50px 0;
+            width: 100%;
+        }
+        
+        .payment-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .payment-info h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+        
+        .payment-info p {
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        .benefits-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+        
+        .benefits-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .benefits-list i {
+            color: var(--accent-color);
+        }
+        
+        .price-box {
+            margin-top: 30px;
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .price-box p {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .price-box span {
+            color: var(--accent-color);
+            font-size: 26px;
+        }
+        
+        .payment-form-container {
+            background: white;
+            color: var(--text-color);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .payment-form-container h3 {
+            color: var(--primary-color);
+            font-size: 24px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--accent-color);
+            outline: none;
+        }
+        
+        /* ===== SECTION TICKET ===== */
+        .ticket-section {
+            display: none;
+            background-color: #f0f7ff;
+            padding: 40px 0;
+            width: 100%;
+        }
+        
+        .ticket-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .ticket {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border-top: 8px solid var(--accent-color);
+        }
+        
+        .ticket-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .ticket-header h2 {
+            color: var(--success-color);
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .ticket-header p {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .ticket-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .ticket-info {
+            background: #f9f9f9;
+            padding: 12px;
+            border-radius: 8px;
+        }
+        
+        .ticket-label {
+            font-weight: bold;
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        
+        .ticket-code-container {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 25px 0;
+        }
+        
+        .ticket-code {
+            font-family: 'Courier New', monospace;
+            font-size: 24px;
+            letter-spacing: 2px;
+            font-weight: bold;
+            margin: 10px 0;
+            padding: 12px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            display: inline-block;
+        }
+        
+        .ticket-instructions {
+            background: #fff8e1;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid var(--accent-color);
+            font-size: 14px;
+        }
+        
+        .ticket-instructions h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .ticket-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-secondary {
+            background: var(--primary-color);
+        }
+        
+        .btn-success {
+            background: var(--success-color);
+        }
+        
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 40px 0 20px;
+            width: 100%;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .footer-section h3 {
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        .contact-info p {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .contact-info i {
+            color: var(--accent-color);
+            width: 20px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 20px;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: var(--accent-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 14px;
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (min-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+            
+            .hero h1 {
+                font-size: 42px;
+            }
+            
+            .hero p {
+                font-size: 20px;
+                max-width: 800px;
+            }
+            
+            .carrousel-slide {
+                flex: 0 0 calc(50% - 20px);
+            }
+            
+            .payment-container {
+                flex-direction: row;
+            }
+            
+            .payment-info,
+            .payment-form-container {
+                flex: 1;
+            }
+            
+            .footer-content {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            
+            .footer-section {
+                flex: 1;
+                min-width: 250px;
+            }
+            
+            .ticket-details {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .carrousel-slide {
+                flex: 0 0 calc(33.333% - 20px);
+            }
+        }
+        
+        @media (max-width: 767px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--primary-color);
+                flex-direction: column;
+                padding: 15px 0;
+                z-index: 1000;
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 0;
+                text-align: center;
+                padding: 12px 0;
+            }
+            
+            .hero {
+                padding: 40px 0;
+            }
+            
+            .hero h1 {
+                font-size: 26px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .section-title {
+                font-size: 24px;
+            }
+            
+            .ticket-actions {
+                flex-direction: column;
+            }
+            
+            .ticket-details {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 10px;
+            }
+            
+            .hero h1 {
+                font-size: 22px;
+            }
+            
+            .btn {
+                width: 100%;
+                padding: 15px;
+            }
+            
+            .payment-form-container {
+                padding: 20px;
+            }
+            
+            .lieu-img-container {
+                height: 180px;
+            }
+            
+            .carrousel-slide {
+                flex: 0 0 calc(100vw - 40px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-landmark"></i>
+                    <span>Moment</span>Détente
+                </div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <nav>
+                    <ul id="navLinks">
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#lieux">Lieux Historiques</a></li>
+                        <li><a href="#participation">Participer</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <div class="container">
+            <h1>Voyagez à travers le temps</h1>
+            <p>Découvrez des lieux chargés d'histoire, où chaque pierre raconte une histoire unique. 
+               Plongez dans le passé et revivez les moments qui ont façonné notre présent.</p>
+            <a href="#participation" class="btn">Réserver mon voyage historique</a>
+        </div>
+    </section>
+
+    <!-- Lieux Historiques - Carrousel -->
+    <section id="lieux">
+        <div class="container">
+            <h2 class="section-title">Lieux Historiques à Découvrir</h2>
+            
+            <div class="carrousel-container">
+                <div class="carrousel-track" id="carrouselTrack">
+                    <!-- Lieu 1 -->
+                    <div class="carrousel-slide">
+                        <div class="lieu-img-container">
+                            <img src="https://images.unsplash.com/photo-1580137189272-c9379f8864fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Citadelle Royale" class="lieu-img">
+                        </div>
+                        <div class="lieu-content">
+                            <span class="lieu-period">XIVe - XVIIIe siècle</span>
+                            <h3>La Citadelle Royale d'Abomey</h3>
+                            <p class="lieu-story">
+                                Ancienne capitale du royaume du Dahomey, la Citadelle Royale d'Abomey est un témoignage 
+                                exceptionnel de la puissance et de la sophistication du royaume fon. Construite à partir 
+                                du 14ème siècle, elle servait de résidence aux rois successifs.
+                            </p>
+                            <div class="lieu-highlights">
+                                <h4><i class="fas fa-star"></i> Points Forts de la Visite</h4>
+                                <ul>
+                                    <li>Visite des palais royaux classés UNESCO</li>
+                                    <li>Découverte des bas-reliefs historiques uniques</li>
+                                    <li>Exposition des trônes royaux et objets sacrés</li>
+                                    <li>Récits des guerrières Amazones du Dahomey</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Lieu 2 -->
+                    <div class="carrousel-slide">
+                        <div class="lieu-img-container">
+                            <img src="https://i.postimg.cc/T3QbFVq9/IMAGE-3.jpg" alt="Village Lacustre" class="lieu-img">
+                        </div>
+                        <div class="lieu-content">
+                            <span class="lieu-period">XVIIe siècle - Présent</span>
+                            <h3>Ganvié, la Venise Africaine</h3>
+                            <p class="lieu-story">
+                                Fondé au 17ème siècle par le peuple Tofinu fuyant les guerriers d'Abomey, Ganvié est 
+                                un village lacustre unique construit entièrement sur pilotis au milieu du lac Nokoué. 
+                                Avec plus de 20,000 habitants, c'est la plus grande cité lacustre d'Afrique.
+                            </p>
+                            <div class="lieu-highlights">
+                                <h4><i class="fas fa-star"></i> Expériences Uniques</h4>
+                                <ul>
+                                    <li>Traversée en pirogue traditionnelle à travers le village</li>
+                                    <li>Visite du marché flottant et des maisons sur pilotis</li>
+                                    <li>Découverte des techniques de pêche traditionnelles</li>
+                                    <li>Rencontre avec les artisans fabricants de pirogues</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Lieu 3 -->
+                    <div class="carrousel-slide">
+                        <div class="lieu-img-container">
+                            <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Route des Esclaves" class="lieu-img">
+                        </div>
+                        <div class="lieu-content">
+                            <span class="lieu-period">XVIIe - XIXe siècle</span>
+                            <h3>La Route des Esclaves de Ouidah</h3>
+                            <p class="lieu-story">
+                                Ouidah fut l'un des principaux ports de la traite négrière en Afrique de l'Ouest. 
+                                La Route des Esclaves, longue de 4 km, relie l'ancien marché aux esclaves à la Porte 
+                                du Non-Retour sur la plage. Cet itinéraire symbolique retrace le parcours des millions 
+                                d'Africains déportés vers les Amériques.
+                            </p>
+                            <div class="lieu-highlights">
+                                <h4><i class="fas fa-star"></i> Moments de Mémoire</h4>
+                                <ul>
+                                    <li>Parcours de la Route des Esclaves</li>
+                                    <li>Visite du Musée d'Histoire de Ouidah</li>
+                                    <li>Cérémonie commémorative à la Porte du Non-Retour</li>
+                                    <li>Découverte du Temple des Pythons sacrés</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="carrousel-controls">
+                <button class="carrousel-btn prev-btn" aria-label="Précédent">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="carrousel-dots" id="carrouselDots"></div>
+                <button class="carrousel-btn next-btn" aria-label="Suivant">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <div class="autoplay-control">
+                <button id="autoplayToggle" class="autoplay-btn active">
+                    <i class="fas fa-pause"></i> Pause auto-défilement
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Paiement -->
+    <section class="payment-section" id="participation">
+        <div class="container">
+            <div class="payment-container">
+                <div class="payment-info">
+                    <h2>Participez à notre Voyage Historique</h2>
+                    <p>Réservez votre place pour une immersion totale dans l'histoire. Notre circuit exclusif 
+                       combine découvertes, émotions et apprentissage.</p>
+                    
+                    <h3 style="margin: 25px 0 15px;">Ce qui est inclus :</h3>
+                    <ul class="benefits-list">
+                        <li><i class="fas fa-check-circle"></i> Transport aller-retour climatisé</li>
+                        <li><i class="fas fa-check-circle"></i> Visites guidées par historiens</li>
+                        <li><i class="fas fa-check-circle"></i> Déjeuners traditionnels inclus</li>
+                        <li><i class="fas fa-check-circle"></i> Guide touristique diplômé</li>
+                        <li><i class="fas fa-check-circle"></i> Encadrement et sécurité</li>
+                        <li><i class="fas fa-check-circle"></i> Ambiance conviviale et photos souvenirs</li>
+                    </ul>
+                    
+                    <div class="price-box">
+                        <p>Prix spécial : <span>5 000 FCFA</span> par personne</p>
+                        <p style="font-size: 16px; font-weight: normal;">Circuit d'une journée complète (8h-18h)</p>
+                    </div>
+                </div>
+                
+                <div class="payment-form-container">
+                    <h3>Formulaire de Réservation</h3>
+                    <form id="paymentForm">
+                        <div class="form-group">
+                            <label for="fullName">Nom et Prénoms</label>
+                            <input type="text" id="fullName" placeholder="Ex: AMINOU Andil Anges Martial" required>
+                        </div>
+                    
+                        <div class="form-group">
+                            <label for="email">Adresse Email</label>
+                            <input type="email" id="email" placeholder="votre.email@example.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Numéro de Téléphone</label>
+                            <input type="tel" id="phone" placeholder="Ex: 01 00 00 00 00" required>
+                        </div> 
+                        
+                        <div class="form-group">
+                            <label for="visitDate">Date de Visite Souhaitée</label>
+                            <input type="date" id="visitDate" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="participants">Nombre de Participants</label>
+                            <select id="participants" required>
+                                <option value="" disabled selected>Sélectionnez</option>
+                                <option value="1">1 Personne</option>
+                                <option value="2">2 Personnes</option>
+                                <option value="3">3 Personnes</option>
+                                <option value="4">4 Personnes</option>
+                                <option value="5">5 Personnes ou plus</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn" style="width: 100%; padding: 15px; font-size: 18px;">
+                            <i class="fas fa-paper-plane"></i> Soumettre la Réservation
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Ticket -->
+    <section class="ticket-section" id="ticketSection">
+        <div class="container">
+            <div class="ticket-container">
+                <div class="ticket">
+                    <div class="ticket-header">
+                        <h2><i class="fas fa-ticket-alt"></i> Réservation Confirmée</h2>
+                        <p>Votre réservation a été enregistrée avec succès !</p>
+                    </div>
+                    
+                    <div class="ticket-details">
+                        <div class="ticket-info">
+                            <span class="ticket-label">Nom du Participant :</span>
+                            <span id="ticketName">-</span>
+                        </div>
+                        <div class="ticket-info">
+                            <span class="ticket-label">Date de Visite :</span>
+                            <span id="ticketDate">-</span>
+                        </div>
+                        <div class="ticket-info">
+                            <span class="ticket-label">Téléphone :</span>
+                            <span id="ticketPhone">-</span>
+                        </div>
+                        <div class="ticket-info">
+                            <span class="ticket-label">Nombre de Participants :</span>
+                            <span id="ticketParticipants">-</span>
+                        </div>
+                        <div class="ticket-info">
+                            <span class="ticket-label">Montant Total :</span>
+                            <span id="ticketAmount">-</span>
+                        </div>
+                    </div>
+                    
+                    <div class="ticket-code-container">
+                        <p>Votre code de réservation :</p>
+                        <div class="ticket-code" id="ticketCode">HIST-0000</div>
+                        <p>Présentez ce code pour le paiement</p>
+                    </div>
+                    
+                    <div class="ticket-instructions">
+                        <h4><i class="fas fa-credit-card"></i> Instructions de Paiement :</h4>
+                        <p>1. <strong>Faites un transfert Mobile Money</strong> sur l'un des numéros :</p>
+                        <ul style="margin-left: 20px; margin-top: 5px;">
+                            <li><strong>CELTIS :</strong> 97 00 00 00 (MOMENT DETENTE)</li>
+                            <li><strong>MTN :</strong> 96 00 00 00 (VOYAGE HISTORIQUE)</li>
+                        </ul>
+                        <p>2. <strong>Envoyez la capture d'écran du paiement</strong> sur WhatsApp :</p>
+                        <a href="https://wa.me/2290199010951?text=Bonjour%2C%20je%20viens%20de%20payer%20ma%20r%C3%A9servation%20code%20" id="whatsappLink" target="_blank" class="btn" style="background-color: #25D366; margin-top: 10px; display: inline-block;">
+                            <i class="fab fa-whatsapp"></i> Envoyer la preuve sur WhatsApp
+                        </a>
+                    </div>
+                    
+                    <div class="ticket-instructions" style="background-color: #e8f5e9; margin-top: 20px;">
+                        <h4><i class="fas fa-info-circle"></i> Important :</h4>
+                        <p>📌 <strong>Votre place est réservée.</strong> Elle sera confirmée quand nous recevrons la preuve de paiement.</p>
+                        <p>📌 Conservez ce code de confirmation pour toute communication.</p>
+                    </div>
+                    
+                    <div class="ticket-actions">
+                        <button class="btn btn-secondary" id="printTicket">
+                            <i class="fas fa-print"></i> Imprimer la Réservation
+                        </button>
+                        <button class="btn btn-success" id="newReservation">
+                            <i class="fas fa-plus-circle"></i> Nouvelle Réservation
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Voyage Historique</h3>
+                    <p>Nous vous promettons une expérience historique authentique qui relie le passé au présent. 
+                       Notre objectif est de préserver et partager le riche patrimoine historique de notre région.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Liens Rapides</h3>
+                    <ul class="footer-links">
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#lieux">Lieux Historiques</a></li>
+                        <li><a href="#participation">Réserver une Visite</a></li>
+                        <li><a href="#contact">Contact & FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contactez-nous</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> Rue des Historiques, Cotonou, Bénin</p>
+                        <p><i class="fas fa-phone"></i> +229 01 99 01 09 51</p>
+                        <p><i class="fas fa-envelope"></i> contact@voyagehistorique.bj</p>
+                        <p><i class="fas fa-clock"></i> Lun-Ven: 8h-18h, Sam: 9h-16h</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 Voyage Historique. Tous droits réservés. | Conçu avec passion pour l'histoire et le patrimoine.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bouton WhatsApp flottant -->
+    <a href="https://wa.me/22999010951" class="whatsapp-float" target="_blank" style="position: fixed; bottom: 20px; right: 20px; background: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3); z-index: 1000; text-decoration: none;">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // ===== CARROUSEL HORIZONTAL AUTO-DÉFILANT =====
+        document.addEventListener('DOMContentLoaded', function() {
+            const carrouselTrack = document.getElementById('carrouselTrack');
+            const slides = document.querySelectorAll('.carrousel-slide');
+            const dotsContainer = document.getElementById('carrouselDots');
+            const prevBtn = document.querySelector('.prev-btn');
+            const nextBtn = document.querySelector('.next-btn');
+            const autoplayToggle = document.getElementById('autoplayToggle');
+            
+            // Variables du carrousel
+            let currentIndex = 0;
+            let slideWidth = slides[0].offsetWidth + 20;
+            let autoPlayInterval;
+            let isAutoPlaying = true;
+            const autoplaySpeed = 4000;
+            
+            // Créer les indicateurs (dots)
+            slides.forEach((_, index) => {
+                const dot = document.createElement('div');
+                dot.classList.add('carrousel-dot');
+                if (index === 0) dot.classList.add('active');
+                dot.addEventListener('click', () => goToSlide(index));
+                dotsContainer.appendChild(dot);
+            });
+            
+            // Fonction pour aller à un slide spécifique
+            function goToSlide(index) {
+                currentIndex = index;
+                updateCarrousel();
+                resetAutoplay();
+            }
+            
+            // Fonction de mise à jour du carrousel
+            function updateCarrousel() {
+                const offset = -currentIndex * slideWidth;
+                carrouselTrack.style.transform = `translateX(${offset}px)`;
+                
+                // Mettre à jour les dots
+                document.querySelectorAll('.carrousel-dot').forEach((dot, index) => {
+                    dot.classList.toggle('active', index === currentIndex);
+                });
+            }
+            
+            // Slide suivant
+            function nextSlide() {
+                currentIndex = (currentIndex + 1) % slides.length;
+                updateCarrousel();
+            }
+            
+            // Slide précédent
+            function prevSlide() {
+                currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+                updateCarrousel();
+            }
+            
+            // Auto-défilement
+            function startAutoplay() {
+                if (isAutoPlaying) {
+                    autoPlayInterval = setInterval(nextSlide, autoplaySpeed);
+                }
+            }
+            
+            function stopAutoplay() {
+                clearInterval(autoPlayInterval);
+            }
+            
+            function resetAutoplay() {
+                stopAutoplay();
+                if (isAutoPlaying) {
+                    startAutoplay();
+                }
+            }
+            
+            // Toggle auto-play
+            autoplayToggle.addEventListener('click', function() {
+                isAutoPlaying = !isAutoPlaying;
+                this.classList.toggle('active');
+                
+                if (isAutoPlaying) {
+                    this.innerHTML = '<i class="fas fa-pause"></i> Pause auto-défilement';
+                    startAutoplay();
+                } else {
+                    this.innerHTML = '<i class="fas fa-play"></i> Reprendre auto-défilement';
+                    stopAutoplay();
+                }
+            });
+            
+            // Événements
+            nextBtn.addEventListener('click', function() {
+                nextSlide();
+                resetAutoplay();
+            });
+            
+            prevBtn.addEventListener('click', function() {
+                prevSlide();
+                resetAutoplay();
+            });
+            
+            // Redimensionnement de la fenêtre
+            window.addEventListener('resize', function() {
+                slideWidth = slides[0].offsetWidth + 20;
+                updateCarrousel();
+            });
+            
+            // Pause auto-play au survol
+            carrouselTrack.addEventListener('mouseenter', stopAutoplay);
+            carrouselTrack.addEventListener('mouseleave', function() {
+                if (isAutoPlaying) startAutoplay();
+            });
+            
+            // Initialisation
+            updateCarrousel();
+            startAutoplay();
+        });
+
+        // ===== MENU MOBILE =====
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('navLinks').classList.toggle('active');
+        });
+        
+        document.querySelectorAll('#navLinks a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // ===== GESTION DES RÉSERVATIONS AVEC GOOGLE SHEETS =====
+        document.getElementById('paymentForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Récupérer les données du formulaire
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const visitDate = document.getElementById('visitDate').value;
+            const participants = document.getElementById('participants').value;
+            
+            // Validation
+            if (!fullName || !email || !phone || !visitDate || !participants) {
+                alert('Veuillez remplir tous les champs obligatoires.');
+                return;
+            }
+            
+            // Générer un code unique
+            const reservationCode = 'HIST-' + Math.floor(1000 + Math.random() * 9000);
+            
+            // Calcul du montant total
+            const pricePerPerson = 5000;
+            const totalAmount = pricePerPerson * parseInt(participants);
+            
+            // Formater la date
+            const dateObj = new Date(visitDate);
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const formattedDate = dateObj.toLocaleDateString('fr-FR', options);
+            
+            // Préparer les données pour l'API
+            const reservationData = {
+                code: reservationCode,
+                nom: fullName,
+                email: email,
+                telephone: phone,
+                dateVisite: visitDate,
+                participants: participants,
+                montant: totalAmount,
+                dateFormatee: formattedDate
+            };
+            
+            // Afficher le chargement
+            const submitBtn = document.querySelector('#paymentForm button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Envoi en cours...';
+            submitBtn.disabled = true;
+            
+            try {
+                // ===== ENVOYER À GOOGLE SHEETS =====
+                // VOTRE URL API (À NE PAS MODIFIER)
+                const API_URL = 'https://script.google.com/macros/s/AKfycbyXnSuO-Zj2tgfmFxyinh87WA2_dPgmctpmeBMM0XRibcF8A6XrnrQtyG3cI_y_XHxlIQ/exec';
+                
+                console.log('📤 Envoi à Google Sheets...', reservationData);
+                
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(reservationData)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    // SUCCÈS : Mettre à jour le ticket
+                    document.getElementById('ticketName').textContent = fullName;
+                    document.getElementById('ticketDate').textContent = formattedDate;
+                    document.getElementById('ticketPhone').textContent = phone;
+                    document.getElementById('ticketParticipants').textContent = participants + ' personne(s)';
+                    document.getElementById('ticketAmount').textContent = totalAmount.toLocaleString('fr-FR') + ' FCFA';
+                    document.getElementById('ticketCode').textContent = reservationCode;
+                    
+                    // Mettre à jour le lien WhatsApp
+                    const whatsappLink = document.getElementById('whatsappLink');
+                    const whatsappMessage = `Bonjour, je viens de payer ma réservation (Code: ${reservationCode}) - Nom: ${fullName} - Montant: ${totalAmount} FCFA`;
+                    whatsappLink.href = `https://wa.me/2290199010951?text=${encodeURIComponent(whatsappMessage)}`;
+                    
+                    // Afficher la section ticket
+                    document.getElementById('ticketSection').style.display = 'block';
+                    
+                    // Faire défiler vers le ticket
+                    document.getElementById('ticketSection').scrollIntoView({ behavior: 'smooth' });
+                    
+                    // Message de succès
+                    showNotification('✅ Réservation envoyée à Google Sheets !', 'success');
+                    
+                    // Réinitialiser le formulaire
+                    document.getElementById('paymentForm').reset();
+                    
+                    // Définir la date par défaut (dans 3 jours)
+                    const today = new Date();
+                    const defaultDate = new Date(today);
+                    defaultDate.setDate(defaultDate.getDate() + 3);
+                    document.getElementById('visitDate').value = defaultDate.toISOString().split('T')[0];
+                    
+                } else {
+                    // ERREUR Google Sheets
+                    console.error('❌ Erreur Google Sheets:', result.message);
+                    showNotification('⚠️ Google Sheets non disponible. Réservation sauvegardée localement.', 'warning');
+                    sauvegarderLocalement(reservationData);
+                    afficherTicketLocal(reservationData);
+                }
+                
+            } catch (error) {
+                // ERREUR réseau
+                console.error('❌ Erreur réseau:', error);
+                showNotification('⚠️ Pas de connexion. Réservation sauvegardée localement.', 'warning');
+                sauvegarderLocalement(reservationData);
+                afficherTicketLocal(reservationData);
+            } finally {
+                // Restaurer le bouton
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+
+        // ===== SAUVEGARDE LOCALE (SÉCURITÉ) =====
+        function sauvegarderLocalement(data) {
+            try {
+                let reservations = JSON.parse(localStorage.getItem('reservations') || '[]');
+                reservations.push({
+                    ...data,
+                    dateSauvegarde: new Date().toISOString(),
+                    local: true
+                });
+                localStorage.setItem('reservations', JSON.stringify(reservations));
+                console.log('💾 Réservation sauvegardée localement:', data.code);
+            } catch (error) {
+                console.error('❌ Erreur sauvegarde locale:', error);
+            }
+        }
+
+        // ===== AFFICHER TICKET LOCAL =====
+        function afficherTicketLocal(data) {
+            document.getElementById('ticketName').textContent = data.nom;
+            document.getElementById('ticketDate').textContent = data.dateFormatee;
+            document.getElementById('ticketPhone').textContent = data.telephone;
+            document.getElementById('ticketParticipants').textContent = data.participants + ' personne(s)';
+            document.getElementById('ticketAmount').textContent = data.montant.toLocaleString('fr-FR') + ' FCFA';
+            document.getElementById('ticketCode').textContent = data.code;
+            
+            // Mettre à jour le lien WhatsApp
+            const whatsappLink = document.getElementById('whatsappLink');
+            const whatsappMessage = `Bonjour, je viens de payer ma réservation (Code: ${data.code}) - Nom: ${data.nom} - Montant: ${data.montant} FCFA`;
+            whatsappLink.href = `https://wa.me/2290199010951?text=${encodeURIComponent(whatsappMessage)}`;
+            
+            // Afficher la section ticket
+            document.getElementById('ticketSection').style.display = 'block';
+            document.getElementById('ticketSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ===== NOTIFICATION VISUELLE =====
+        function showNotification(message, type = 'info') {
+            const colors = {
+                success: '#2e7d32',
+                warning: '#ff6f00',
+                error: '#d32f2f',
+                info: '#1a237e'
+            };
+            
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${colors[type] || colors.info};
+                color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                z-index: 9999;
+                font-size: 14px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                max-width: 350px;
+                animation: slideIn 0.3s ease;
+            `;
+            
+            const icons = {
+                success: 'fa-check-circle',
+                warning: 'fa-exclamation-triangle',
+                error: 'fa-times-circle',
+                info: 'fa-info-circle'
+            };
+            
+            notification.innerHTML = `
+                <i class="fas ${icons[type] || icons.info}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Disparaît après 5 secondes
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 5000);
+            
+            // Ajouter les animations CSS
+            if (!document.querySelector('#notification-styles')) {
+                const style = document.createElement('style');
+                style.id = 'notification-styles';
+                style.textContent = `
+                    @keyframes slideIn {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                    @keyframes slideOut {
+                        from { transform: translateX(0); opacity: 1; }
+                        to { transform: translateX(100%); opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+
+        // ===== BOUTONS DU TICKET =====
+        document.getElementById('printTicket').addEventListener('click', function() {
+            window.print();
+        });
+        
+        document.getElementById('newReservation').addEventListener('click', function() {
+            // Masquer la section ticket
+            document.getElementById('ticketSection').style.display = 'none';
+            // Refaire défiler vers le formulaire
+            document.getElementById('participation').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // ===== DATE MINIMALE (DEMAIN) =====
+        const today = new Date();
+        const tomorrow = new Date(today);
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        document.getElementById('visitDate').min = tomorrow.toISOString().split('T')[0];
+        
+        // Date par défaut (dans 3 jours)
+        const defaultDate = new Date(today);
+        defaultDate.setDate(defaultDate.getDate() + 3);
+        document.getElementById('visitDate').value = defaultDate.toISOString().split('T')[0];
+
+        // ===== FIX POUR MOBILE =====
+        function fixMobile() {
+            document.body.style.width = '100vw';
+            document.body.style.overflowX = 'hidden';
+        }
+        
+        window.addEventListener('load', fixMobile);
+        window.addEventListener('resize', fixMobile);
+        window.addEventListener('orientationchange', fixMobile);
+
+        // ===== TESTER LA CONNEXION À L'API =====
+        async function testerAPI() {
+            try {
+                const response = await fetch('https://script.google.com/macros/s/AKfycbyXnSuO-Zj2tgfmFxyinh87WA2_dPgmctpmeBMM0XRibcF8A6XrnrQtyG3cI_y_XHxlIQ/exec');
+                const data = await response.json();
+                console.log('🌐 API Status:', data);
+                return data;
+            } catch (error) {
+                console.log('🌐 API non disponible (normal au début)');
+                return null;
+            }
+        }
+        
+        // Tester l'API au chargement
+        window.addEventListener('load', function() {
+            setTimeout(testerAPI, 1000);
+        });
+    </script>
+</body>
+</html>
